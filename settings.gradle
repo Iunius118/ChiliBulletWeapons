@@ -37,5 +37,6 @@ plugins {
 rootProject.name = 'ChiliBulletWeapons'
 include('common')
 include('fabric')
-include('neoforge')
 include('forge')
+include('neoforge')
+include('datagen-neoforge')

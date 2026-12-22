@@ -23,12 +23,6 @@ neoForge {
             gameDirectory = this.mkdir(this.file("runs/client"))
         }
 
-        data {
-            clientData()
-            gameDirectory = this.mkdir(this.file("runs/data"))
-            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('../common/src/generated/resources/').getAbsolutePath(), '--existing', file('../common/src/main/resources/').getAbsolutePath()
-        }
-
         server {
             server()
             this.file("runs/server").createParentDirectories()
