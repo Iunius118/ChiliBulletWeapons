@@ -1,5 +1,6 @@
 package com.github.iunius118.chilibulletweapons;
 
+import com.github.iunius118.chilibulletweapons.registry.ModRegistries;
 import net.minecraft.resources.Identifier;
 
 // This class is part of the common project meaning it is shared between all supported loaders. Code written here can only
@@ -24,6 +25,9 @@ public class CommonClass {
         //   Constants.LOG.info("Hello to chilibulletweapons");
         //    Constants.LOG.info("Mod Config Chack, chiliBulletBaseDamage: {}", Services.CONFIG.getChiliBulletBaseDamage());
         //}
+
+        // Register mod game objects
+        ModRegistries.registerGameObjects();
     }
 
     public static Identifier modLocation(String name) {

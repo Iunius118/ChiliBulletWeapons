@@ -59,10 +59,10 @@ public class ModLootTableProvider extends LootTableProvider {
         public ModBlockLootTables(HolderLookup.Provider provider) {
             super(Set.of(), FeatureFlags.REGISTRY.allFlags(), provider);
 
-            chiliPepper = getBlock(Constants.Blocks.CHILI_PEPPER);
-            chiliSeeds = getItem(Constants.Items.CHILI_SEEDS);
-            curvedGreenChili = getItem(Constants.Items.CURVED_GREEN_CHILI);
-            curvedChili = getItem(Constants.Items.CURVED_CHILI);
+            chiliPepper = getBlock(Constants.Blocks.CHILI_PEPPER.identifier());
+            chiliSeeds = getItem(Constants.Items.CHILI_SEEDS.identifier());
+            curvedGreenChili = getItem(Constants.Items.CURVED_GREEN_CHILI.identifier());
+            curvedChili = getItem(Constants.Items.CURVED_CHILI.identifier());
         }
 
         @Override

@@ -1,5 +1,8 @@
 package com.github.iunius118.chilibulletweapons.platform.services;
 
+import com.github.iunius118.chilibulletweapons.registry.ModObjectRegistry;
+import net.minecraft.core.Registry;
+
 public interface IPlatformHelper {
 
     /**
@@ -32,4 +35,14 @@ public interface IPlatformHelper {
     default String getEnvironmentName() {
         return isDevelopmentEnvironment() ? "development" : "production";
     }
+
+
+    /**
+     * Creates a registrar for registering objects to given registry.
+     *
+     * @param registry  The registry to register to
+     * @param namespace The namespace for all objects registered to the register
+     * @return A registrar for registering objects to a registry
+     */
+    <V, T extends V> ModObjectRegistry<V, T> createModObjectRegistry(Registry<V> registry, String namespace);
 }

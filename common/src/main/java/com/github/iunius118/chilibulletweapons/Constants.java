@@ -1,6 +1,15 @@
 package com.github.iunius118.chilibulletweapons;
 
+import net.minecraft.advancements.CriterionTrigger;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -11,71 +20,103 @@ public class Constants {
 
     public static class Blocks {
         // CBW Chili Peppers And Foods
-        public static final Identifier CHILI_PEPPER = CommonClass.modLocation("chili_pepper");
+        public static final ResourceKey<Block> CHILI_PEPPER = createKey("chili_pepper");
+
+        private static ResourceKey<Block> createKey(String path) {
+            return ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, path));
+        }
     }
 
     public static class Items {
         // CBW Chili Peppers And Foods
-        public static final Identifier CHILI_SEEDS = CommonClass.modLocation("chili_seeds");
-        public static final Identifier CURVED_GREEN_CHILI = CommonClass.modLocation("curved_green_chili");
-        public static final Identifier CURVED_CHILI = CommonClass.modLocation("curved_chili");
-        public static final Identifier FERROCAPSICUMIUM_INGOT = CommonClass.modLocation("ferrocapsicumium_ingot");
-        public static final Identifier FERROCAPSICUMIUM_BLOCK = CommonClass.modLocation("ferrocapsicumium_block");
+        public static final ResourceKey<Item> CHILI_SEEDS = createKey("chili_seeds");
+        public static final ResourceKey<Item> CURVED_GREEN_CHILI = createKey("curved_green_chili");
+        public static final ResourceKey<Item> CURVED_CHILI = createKey("curved_chili");
+        public static final ResourceKey<Item> FERROCAPSICUMIUM_INGOT = createKey("ferrocapsicumium_ingot");
+        public static final ResourceKey<Item> FERROCAPSICUMIUM_BLOCK = createKey("ferrocapsicumium_block");
 
         // Plants
-        public static final Identifier BULLET_CHILI = CommonClass.modLocation("bullet_chili");
-        public static final Identifier BULLET_CHILI_SACK = CommonClass.modLocation("bullet_chili_sack");
+        public static final ResourceKey<Item> BULLET_CHILI = createKey("bullet_chili");
+        public static final ResourceKey<Item> BULLET_CHILI_SACK = createKey("bullet_chili_sack");
 
         // Weapons
-        public static final Identifier CHILI_ARROW = CommonClass.modLocation("chili_arrow");
-        public static final Identifier CHILI_BULLET = CommonClass.modLocation("chili_bullet");
-        public static final Identifier GUN = CommonClass.modLocation("gun");
-        public static final Identifier MACHINE_GUN = CommonClass.modLocation("machine_gun");
-        public static final Identifier UPGRADE_GUN_BAYONET = CommonClass.modLocation("upgrade_gun_bayonet");
-        public static final Identifier UPGRADE_GUN_BARREL = CommonClass.modLocation("upgrade_gun_barrel");
-        public static final Identifier UPGRADE_GUN_MECHANISM = CommonClass.modLocation("upgrade_gun_mechanism");
+        public static final ResourceKey<Item> CHILI_ARROW = createKey("chili_arrow");
+        public static final ResourceKey<Item> CHILI_BULLET = createKey("chili_bullet");
+        public static final ResourceKey<Item> GUN = createKey("gun");
+        public static final ResourceKey<Item> MACHINE_GUN = createKey("machine_gun");
+        public static final ResourceKey<Item> UPGRADE_GUN_BAYONET = createKey("upgrade_gun_bayonet");
+        public static final ResourceKey<Item> UPGRADE_GUN_BARREL = createKey("upgrade_gun_barrel");
+        public static final ResourceKey<Item> UPGRADE_GUN_MECHANISM = createKey("upgrade_gun_mechanism");
 
         // Creative tab icon
-        public static final Identifier ICON_MAIN = CommonClass.modLocation("icon_main");
+        public static final ResourceKey<Item> ICON_MAIN = createKey("icon_main");
+
+        private static ResourceKey<Item> createKey(String path) {
+            return ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, path));
+        }
     }
 
     public static class EntityTypes {
-        public static final Identifier CHILI_ARROW = CommonClass.modLocation("chili_arrow");
-        public static final Identifier CHILI_BULLET = CommonClass.modLocation("chili_bullet");
+        public static final ResourceKey<EntityType<?>> CHILI_ARROW = createKey("chili_arrow");
+        public static final ResourceKey<EntityType<?>> CHILI_BULLET = createKey("chili_bullet");
+
+        private static ResourceKey<EntityType<?>> createKey(String path) {
+            return ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(MOD_ID, path));
+        }
     }
 
     public static class SoundEvents {
-        public static final Identifier GUN_SHOOT = CommonClass.modLocation("item_gun_shoot");
-        public static final Identifier GUN_ACTION_OPEN = CommonClass.modLocation("item_gun_action_open");
-        public static final Identifier GUN_ACTION_CLOSE = CommonClass.modLocation("item_gun_action_close");
-        public static final Identifier GUN_UPGRADE = CommonClass.modLocation("item_gun_upgrade");
+        public static final ResourceKey<SoundEvent> GUN_SHOOT = createKey("item_gun_shoot");
+        public static final ResourceKey<SoundEvent> GUN_ACTION_OPEN = createKey("item_gun_action_open");
+        public static final ResourceKey<SoundEvent> GUN_ACTION_CLOSE = createKey("item_gun_action_close");
+        public static final ResourceKey<SoundEvent> GUN_UPGRADE = createKey("item_gun_upgrade");
+
+        private static ResourceKey<SoundEvent> createKey(String path) {
+            return ResourceKey.create(Registries.SOUND_EVENT, Identifier.fromNamespaceAndPath(MOD_ID, path));
+        }
     }
 
     public static class DataComponentTypes {
-        public static final Identifier LOADING = CommonClass.modLocation("loading");
-        public static final Identifier GUN_CONTENTS = CommonClass.modLocation("gun_contents");
-        public static final Identifier FIXED = CommonClass.modLocation("fixed");
-        public static final Identifier DYED_GUN_COLORS = CommonClass.modLocation("dyed_gun_colors");
+        public static final ResourceKey<DataComponentType<?>> LOADING = createKey("loading");
+        public static final ResourceKey<DataComponentType<?>> GUN_CONTENTS = createKey("gun_contents");
+        public static final ResourceKey<DataComponentType<?>> FIXED = createKey("fixed");
+        public static final ResourceKey<DataComponentType<?>> DYED_GUN_COLORS = createKey("dyed_gun_colors");
 
         // Deprecated
-        public static final Identifier QUICK_LOADING = CommonClass.modLocation("quick_loading");
-        public static final Identifier PIERCING = CommonClass.modLocation("piercing");
-        public static final Identifier MULTISHOT = CommonClass.modLocation("multishot");
-        public static final Identifier BAYONETED = CommonClass.modLocation("bayoneted");
+        public static final ResourceKey<DataComponentType<?>> QUICK_LOADING = createKey("quick_loading");
+        public static final ResourceKey<DataComponentType<?>> PIERCING = createKey("piercing");
+        public static final ResourceKey<DataComponentType<?>> MULTISHOT = createKey("multishot");
+        public static final ResourceKey<DataComponentType<?>> BAYONETED = createKey("bayoneted");
+
+        private static ResourceKey<DataComponentType<?>> createKey(String path) {
+            return ResourceKey.create(Registries.DATA_COMPONENT_TYPE, Identifier.fromNamespaceAndPath(MOD_ID, path));
+        }
     }
 
     public static class CriterionTriggers {
-        public static final Identifier EXPLODED_CHILI_ARROW = CommonClass.modLocation("exploded_chili_arrow");
-        public static final Identifier SHOT_CHILI_BULLET_GUN = CommonClass.modLocation("shot_chili_bullet_gun");
-        public static final Identifier UPGRADED_CHILI_BULLET_GUN = CommonClass.modLocation("upgraded_chili_bullet_gun");
-        public static final Identifier KILLED_BY_CHILI_BULLET = CommonClass.modLocation("killed_by_chili_bullet");
+        public static final ResourceKey<CriterionTrigger<?>> EXPLODED_CHILI_ARROW =
+                createKey("exploded_chili_arrow");
+        public static final ResourceKey<CriterionTrigger<?>> SHOT_CHILI_BULLET_GUN =
+                createKey("shot_chili_bullet_gun");
+        public static final ResourceKey<CriterionTrigger<?>> UPGRADED_CHILI_BULLET_GUN =
+                createKey("upgraded_chili_bullet_gun");
+        public static final ResourceKey<CriterionTrigger<?>> KILLED_BY_CHILI_BULLET =
+                createKey("killed_by_chili_bullet");
+
+        private static ResourceKey<CriterionTrigger<?>> createKey(String path) {
+            return ResourceKey.create(Registries.TRIGGER_TYPE, Identifier.fromNamespaceAndPath(MOD_ID, path));
+        }
     }
 
     public static class CreativeModeTabs {
-        public static final Identifier MAIN = CommonClass.modLocation("main");
+        public static final ResourceKey<CreativeModeTab> MAIN = createKey("main");
 
         // Translation keys
         public static final String TITLE_CBW_MAIN = "itemGroup.%s.main".formatted(Constants.MOD_ID);
+
+        private static ResourceKey<CreativeModeTab> createKey(String path) {
+            return ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(MOD_ID, path));
+        }
     }
 
     public static class ItemProperties {
@@ -118,7 +159,8 @@ public class Constants {
         public static final String DESCRIPTION_VOLLEY_GUN = "item.chilibulletweapons.gun.volley_gun";
         public static final String DESCRIPTION_BAYONETED_PISTOL = "item.chilibulletweapons.gun.bayoneted.pistol";
         public static final String DESCRIPTION_BAYONETED_RIFLE = "item.chilibulletweapons.gun.bayoneted.rifle";
-        public static final String DESCRIPTION_BAYONETED_VOLLEY_GUN = "item.chilibulletweapons.gun.bayoneted.volley_gun";
+        public static final String DESCRIPTION_BAYONETED_VOLLEY_GUN =
+                "item.chilibulletweapons.gun.bayoneted.volley_gun";
         // Item tooltip keys
         public static final String TOOLTIP_BARREL_INFO = "tooltip.chilibulletweapons.barrel_info";
         public static final String TOOLTIP_QUICK_LOAD = "tooltip.chilibulletweapons.quick_load";
@@ -142,6 +184,7 @@ public class Constants {
         public static final float GRAVITY = 0.03F;
         public static final byte LIFETIME = 40;
         public static final float CRIT_RATE = 0.1F;
-        public static final double CRIT_DAMAGE_MULTIPLIER = ChiliBulletGun.POWER_PIERCING * ChiliBulletGun.POWER_PIERCING;
+        public static final double CRIT_DAMAGE_MULTIPLIER =
+                ChiliBulletGun.POWER_PIERCING * ChiliBulletGun.POWER_PIERCING;
     }
 }

@@ -1,8 +1,12 @@
 package com.github.iunius118.chilibulletweapons.platform;
 
 import com.github.iunius118.chilibulletweapons.platform.services.IPlatformHelper;
+import com.github.iunius118.chilibulletweapons.registry.ForgeModObjectRegistry;
+import com.github.iunius118.chilibulletweapons.registry.ModObjectRegistry;
+import net.minecraft.core.Registry;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.loading.FMLLoader;
+import net.minecraftforge.registries.DeferredRegister;
 
 public class ForgePlatformHelper implements IPlatformHelper {
 
@@ -19,5 +23,10 @@ public class ForgePlatformHelper implements IPlatformHelper {
     @Override
     public boolean isDevelopmentEnvironment() {
         return !FMLLoader.isProduction();
+    }
+
+    @Override
+    public <V, T extends V> ModObjectRegistry<V, T> createModObjectRegistry(Registry<V> registry, String namespace) {
+        return new ForgeModObjectRegistry<>(DeferredRegister.create(registry.key(), namespace), namespace);
     }
 }

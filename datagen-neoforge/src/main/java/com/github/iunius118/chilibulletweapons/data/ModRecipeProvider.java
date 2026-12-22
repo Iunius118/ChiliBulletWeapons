@@ -143,7 +143,7 @@ public class ModRecipeProvider extends VanillaRecipeProvider {
                 .save(this.output);
 
         // Sample of customized gun
-        var iconItem = getItem(Constants.Items.ICON_MAIN);
+        var iconItem = getItem(Constants.Items.ICON_MAIN.identifier());
         ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, getSampleGunTemplate())
                 .pattern("i  ")
                 .pattern(" # ")

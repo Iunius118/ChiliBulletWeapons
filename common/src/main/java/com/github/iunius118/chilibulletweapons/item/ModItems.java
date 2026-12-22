@@ -2,8 +2,6 @@ package com.github.iunius118.chilibulletweapons.item;
 
 import com.github.iunius118.chilibulletweapons.Constants;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -50,8 +48,8 @@ public class ModItems {
         return item;
     }
 
-    private static Item.Properties createProperties(Identifier id) {
-        return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id));
+    private static Item.Properties createProperties(ResourceKey<Item> key) {
+        return new Item.Properties().setId(key);
     }
 
     static {

@@ -42,9 +42,9 @@ public class ModAdvancementProvider extends AdvancementProvider {
             var items = provider.lookupOrThrow(Registries.ITEM);
 
             // Main root
-            final var curvedChiliItem = getItem(Constants.Items.CURVED_CHILI);
+            final var curvedChiliItem = getItem(Constants.Items.CURVED_CHILI.identifier());
             AdvancementHolder root = Advancement.Builder.recipeAdvancement()
-                    .display(getItem(Constants.Items.ICON_MAIN),
+                    .display(getItem(Constants.Items.ICON_MAIN.identifier()),
                             createTitle("main", "root"),
                             createDescription("main", "root"),
                             Identifier.withDefaultNamespace("block/orange_concrete_powder"),
