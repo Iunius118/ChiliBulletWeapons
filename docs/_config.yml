@@ -2,5 +2,6 @@ title: Chili Bullet Weapons
 description: Adds chili peppers, foods, and weapons.
 logo: /media/icon.png
 theme: jekyll-theme-minimal
+url: "https://iunius118.github.io/ChiliBulletWeapons/"
 plugins:
   - jekyll-sitemap
